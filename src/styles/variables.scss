@@ -1,0 +1,25 @@
+// 品牌色与全局 CSS 变量
+// 换主题色时只需要修改这里的 $brand-primary 及相关颜色
+$brand-primary: #005838;
+$brand-primary-dark: #00472d;
+
+:root {
+  --app-primary: #{$brand-primary};
+  --app-primary-dark: #{$brand-primary-dark};
+  --app-bg: #fafbfc;
+  --app-surface: #ffffff;
+  --app-text: #1f2329;
+  --app-text-secondary: #6b7280;
+  --app-border: #e5e7eb;
+  --app-radius: 12px;
+
+  // Element Plus 主题色覆盖（与品牌色保持一致）
+  --el-color-primary: #{$brand-primary};
+  --el-color-primary-light-3: #0a6c47;
+  --el-color-primary-light-5: #4a8f72;
+  --el-color-primary-light-7: #9fc7b4;
+  --el-color-primary-light-8: #c9e0d4;
+  --el-color-primary-light-9: #edf6f1;
+  --el-color-primary-dark-2: #{$brand-primary-dark};
+  --el-border-radius-base: 8px;
+}

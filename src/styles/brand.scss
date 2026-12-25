@@ -1,0 +1,223 @@
+/*
+ * 品牌馆视觉系统
+ * 白底 / 墨绿 / 品牌色，配合滚动动效。
+ */
+
+.brand-page {
+  --brand-ink: #111827;
+  --brand-paper: #ffffff;
+  --brand-line: rgba(17, 24, 39, 0.1);
+  --brand-muted: rgba(17, 24, 39, 0.55);
+  background-color: var(--brand-paper);
+  color: var(--brand-ink);
+}
+
+.brand-page ::selection {
+  background: #005838;
+  color: #ffffff;
+}
+
+.brand-page a:focus-visible,
+.brand-page button:focus-visible {
+  outline: 2px solid #005838;
+  outline-offset: 3px;
+}
+
+/* ---------- 入场 ---------- */
+.brand-page [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.brand-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.brand-page [data-reveal='clip'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.brand-page [data-reveal='clip'].is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- 文字随滚动点亮 ---------- */
+.brand-char {
+  color: #d9d5cd;
+  transition: color 0.4s ease;
+}
+
+.brand-char.is-on {
+  color: #111827;
+}
+
+/* ---------- 胶片颗粒 ---------- */
+.brand-grain {
+  position: relative;
+}
+
+.brand-grain::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  content: '';
+  opacity: 0.16;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- 短片轻微呼吸 ---------- */
+.brand-film {
+  animation: brand-film-breathe 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes brand-film-breathe {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+/* ---------- 跑马灯 ---------- */
+.brand-marquee {
+  overflow: hidden;
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.brand-marquee:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes brand-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- 竖排小字 ---------- */
+.brand-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ---------- 滚动提示线 ---------- */
+.brand-scroll-line {
+  animation: brand-scroll-line 2.6s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes brand-scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ---------- 标题升起 ---------- */
+.brand-rise {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0 0.16em;
+  margin: -0.06em 0 -0.16em;
+}
+
+.brand-rise > span {
+  display: block;
+  animation: brand-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--rise-delay, 60ms);
+}
+
+@keyframes brand-rise {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- 横向商品走廊 ---------- */
+.brand-horizontal-track {
+  will-change: transform;
+}
+
+/* ---------- 分类导航滚动条 ---------- */
+.brand-nav-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.brand-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .brand-page [data-reveal],
+  .brand-page [data-reveal='clip'] {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .brand-film,
+  .brand-marquee-track,
+  .brand-rise > span,
+  .brand-scroll-line {
+    animation: none !important;
+  }
+
+  .brand-char {
+    color: #111827;
+    transition: none;
+  }
+
+  /* 关闭横向钉住后，让卡片回到可横向滚动的容器里 */
+  .brand-page [data-horizontal] {
+    height: auto !important;
+  }
+
+  .brand-page [data-horizontal] > div {
+    height: auto !important;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    position: static !important;
+  }
+
+  .brand-page [data-horizontal-track] {
+    overflow-x: auto !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,521 @@
+/*
+ * DROP 限时抢购页视觉
+ * 白底 / 朱红信号 / 墨绿购买 / 硬边贴纸，参考 Pretty Patty 的海报语汇。
+ */
+
+.drop-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--drop-band, #f03a22);
+  color: var(--drop-band-text, #fff7ea);
+}
+
+.drop-band-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.14);
+}
+
+.drop-band-track {
+  display: flex;
+  width: max-content;
+  animation: drop-marquee var(--drop-marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.drop-band:hover .drop-band-track {
+  animation-play-state: paused;
+}
+
+.drop-band-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.drop-band-word {
+  padding: 0.24em 0 0.3em;
+  font-size: clamp(2rem, 4.4vw, 3.9rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.drop-band-dot {
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 1.1em;
+  border-radius: 9999px;
+  background: rgba(255, 247, 234, 0.55);
+}
+
+.drop-band-pill {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateY(-50%);
+  border: 2px solid #111827;
+  border-radius: 9999px;
+  background: #fff7ea;
+  box-shadow: 4px 4px 0 rgba(17, 24, 39, 0.25);
+  color: #111827;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.65rem 1.15rem;
+  white-space: nowrap;
+}
+
+@keyframes drop-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- 贴纸徽章 ---------- */
+.drop-sticker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border: 2px solid #111827;
+  border-radius: 9999px;
+  background: #fff7ea;
+  box-shadow: 5px 5px 0 #111827;
+}
+
+.drop-sticker-ring {
+  position: absolute;
+  inset: 0;
+  animation: drop-rotate 20s linear infinite;
+}
+
+.drop-sticker-center {
+  position: relative;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.drop-sticker-caption {
+  position: relative;
+  margin-top: 0.15rem;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- 状态贴纸（参考汉堡标签） ---------- */
+.drop-status-sticker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex: none;
+  border: 2px solid #111827;
+  border-radius: 9999px;
+  background: var(--drop-sticker-bg, #ffffff);
+  box-shadow: 4px 4px 0 #111827;
+  color: var(--drop-sticker-ink, #111827);
+  transform: rotate(-8deg);
+  user-select: none;
+}
+
+.drop-status-sticker__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: drop-rotate 26s linear infinite;
+}
+
+.drop-status-sticker__ring text {
+  fill: currentColor;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.drop-status-sticker__icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-status-sticker__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.drop-status-sticker__label {
+  margin-top: 2px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes drop-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 卡片 hover：硬边偏移 ---------- */
+.drop-card {
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+}
+
+.drop-card:hover {
+  transform: translate(-3px, -3px);
+  border-color: #111827;
+  box-shadow: 7px 7px 0 #111827;
+}
+
+/* ---------- CTA 低库存轻微呼吸 ---------- */
+.drop-cta-pulse {
+  animation: drop-cta-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes drop-cta-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(226, 61, 40, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(226, 61, 40, 0);
+  }
+}
+
+/* ---------- 入场 ---------- */
+.drop-rise {
+  animation: drop-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.drop-rise-delay {
+  animation-delay: 0.1s;
+}
+
+@keyframes drop-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- 数字 ---------- */
+.drop-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ---------- 中签页：背景流动大字 ---------- */
+.drop-flow {
+  position: absolute;
+  inset: -4% -12%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.02em;
+  padding-block: 2%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(var(--drop-flow-rotate, -7deg)) scale(1.06);
+}
+
+.drop-flow__row {
+  flex: none;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+.drop-flow__track {
+  display: flex;
+  width: max-content;
+  animation: drop-flow-marquee var(--drop-flow-duration, 60s) linear infinite;
+  animation-delay: var(--drop-flow-delay, 0s);
+  will-change: transform;
+}
+
+.drop-flow__row.is-reverse .drop-flow__track {
+  animation-direction: reverse;
+}
+
+.drop-flow__group {
+  display: flex;
+  flex: none;
+}
+
+.drop-flow__word {
+  padding-right: 0.16em;
+  font-size: var(--drop-flow-size, clamp(3.4rem, 8.8vw, 8.8rem));
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+}
+
+.drop-flow__row.is-solid .drop-flow__word {
+  color: #005838;
+}
+
+.drop-flow__row.is-outline .drop-flow__word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #005838;
+}
+
+.drop-flow__row.is-tint .drop-flow__word {
+  color: #dcebe4;
+}
+
+@keyframes drop-flow-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- 中签记录卡片 ---------- */
+.win-ticket {
+  overflow: hidden;
+}
+
+.win-stamp {
+  display: grid;
+  width: 86px;
+  height: 86px;
+  flex: none;
+  place-content: center;
+  border: 2px solid #e23d28;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 5px rgba(226, 61, 40, 0.45);
+  color: #e23d28;
+  line-height: 1;
+  text-align: center;
+  transform: rotate(-11deg);
+  user-select: none;
+}
+
+.win-stamp__main {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.win-stamp__sub {
+  margin-top: 4px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.win-field-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.win-check {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  background: #005838;
+  box-shadow: 4px 4px 0 #d9e7e0;
+  color: #fff;
+}
+
+.win-primary {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #005838;
+  padding-inline: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.win-primary:hover {
+  background: #00472d;
+}
+
+.win-primary:active {
+  transform: scale(0.99);
+}
+
+.win-secondary {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #111827;
+  border-radius: 9999px;
+  background: #fff;
+  padding-inline: 1.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #111827;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.win-secondary:hover {
+  background: #f9fafb;
+}
+
+.win-secondary:active {
+  transform: scale(0.99);
+}
+
+/* ---------- 加载骨架 ---------- */
+.drop-skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e9ecef 37%, #f3f4f6 63%);
+  background-size: 400% 100%;
+  animation: drop-shimmer 1.4s ease infinite;
+}
+
+@keyframes drop-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+/* ---------- 横向隐藏滚动条 ---------- */
+.drop-scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.drop-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .drop-band-word {
+    font-size: 1.75rem;
+  }
+
+  .drop-band-pill {
+    display: none;
+  }
+
+  .drop-band-dot {
+    margin: 0 0.7em;
+  }
+
+  .drop-sticker {
+    width: 84px;
+    height: 84px;
+  }
+
+  .drop-sticker-center {
+    font-size: 1.4rem;
+  }
+
+  .drop-status-sticker {
+    width: 60px;
+    height: 60px;
+    box-shadow: 3px 3px 0 #111827;
+  }
+
+  .drop-status-sticker__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .drop-status-sticker__label {
+    font-size: 8px;
+  }
+
+  .drop-flow {
+    inset: 0 -36% -2%;
+    padding-block: 44px 10px;
+  }
+
+  .drop-flow__word {
+    font-size: clamp(2.9rem, 13vw, 4.4rem);
+  }
+
+  .drop-flow__row:not(.is-solid) {
+    display: none;
+  }
+
+  .win-stamp {
+    width: 62px;
+    height: 62px;
+  }
+
+  .win-stamp__main {
+    font-size: 1.1rem;
+  }
+
+  .win-stamp__sub {
+    margin-top: 2px;
+    font-size: 6px;
+  }
+
+  .win-check {
+    width: 44px;
+    height: 44px;
+    box-shadow: 3px 3px 0 #d9e7e0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-band-track,
+  .drop-flow__track,
+  .drop-sticker-ring,
+  .drop-status-sticker__ring,
+  .drop-cta-pulse,
+  .drop-rise,
+  .drop-skeleton {
+    animation: none !important;
+  }
+
+  .drop-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

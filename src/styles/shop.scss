@@ -1,0 +1,113 @@
+/*
+ * Shopcart 页面通用增强样式
+ * 只放 Tailwind 无法直接表达的交互与小工具类。
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #005838;
+  color: #fff;
+}
+
+/* 隐藏横向滚动条（分类胶囊、横向商品列表） */
+.custom-scroll-hide::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scroll-hide,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 登录页左侧品牌区光晕 */
+.brand-glow {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(4, 120, 87, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(2, 44, 34, 0.8) 0%, transparent 100%);
+}
+
+.grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 收藏按钮 */
+.heart-btn svg {
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    fill 0.2s ease,
+    stroke 0.2s ease;
+}
+
+.heart-btn:active svg {
+  transform: scale(1.25);
+}
+
+.heart-btn.is-active svg {
+  fill: #ef4444;
+  stroke: #ef4444;
+}
+
+/* 加入购物车按钮 */
+.add-to-cart-btn {
+  transition: all 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #005838;
+  color: #fff;
+  border-color: #005838;
+}
+
+.add-to-cart-btn.added {
+  background-color: #005838;
+  color: #fff;
+  border-color: #005838;
+}
+
+/* 首页购物车徽标弹跳 */
+@keyframes badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45) rotate(-12deg);
+  }
+  75% {
+    transform: scale(0.9) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.badge-bounce {
+  animation: badge-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 横向商品卡片：移动端 2 列，桌面端 3 列（与 Webflow 原型一致） */
+.product-rail-card {
+  width: calc((100% - 24px) / 2);
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .product-rail-card {
+    width: calc((100% - 48px) / 3);
+  }
+}
+
+/* 横向商品卡片拖拽手势 */
+.product-rail {
+  cursor: grab;
+}
+
+.product-rail:active {
+  cursor: grabbing;
+}
